@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 去水印 (豆包 / 千问)
 
-## Getting Started
+从主流平台分享链接中提取无水印的原始图片和视频资源。
 
-First, run the development server:
+> 原始项目: [github.com/ihmily/doubao-nomark](https://github.com/ihmily/doubao-nomark)
+
+## 支持的平台
+
+| 平台           | 类型 | 示例链接格式                   |
+| -------------- | ---- | ------------------------------ |
+| 豆包 (Doubao)  | 图片 | `doubao.com/thread/...`        |
+| 千问 (Qianwen) | 图片 | `qianwen.com/share/chat/...`   |
+| 豆包 (Doubao)  | 视频 | `doubao.com/video-sharing?...` |
+
+## 功能
+
+- **URL 自动识别** — 粘贴链接自动识别平台和内容类型
+- **图片提取** — 提取无水印原图，支持批量下载
+- **视频提取** — 获取无水印视频播放地址及封面
+
+## 本地开发
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000)。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Docker 部署
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+docker compose up -d --build
+```
 
-## Learn More
+应用运行在 `http://localhost:3000`。
 
-To learn more about Next.js, take a look at the following resources:
+## 项目结构
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── parse-image/route.ts   # 图片解析 API
+│   │   └── parse-video/route.ts   # 视频解析 API
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   └── home.tsx                   # 首页 UI
+└── lib/
+    ├── parsers.ts                 # 各平台解析逻辑
+    ├── platforms.ts               # 平台注册与自动识别
+    └── retry.ts                   # 请求重试工具
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 来源
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+基于 [ihmily/doubao-nomark](https://github.com/ihmily/doubao-nomark) 实现。
