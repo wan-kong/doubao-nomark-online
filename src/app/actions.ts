@@ -45,7 +45,7 @@ export async function parseMedia(url: string): Promise<ParseMediaResult> {
     );
 
     if (images.length === 0) {
-      return { success: false, error: "未找到任何图片" };
+      return { success: false, error: "未找到可提取的图片" };
     }
 
     return { success: true, contentType: "image", data: images };

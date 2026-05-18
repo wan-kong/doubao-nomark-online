@@ -1,95 +1,110 @@
 @import "tailwindcss";
 
-/* ── DESIGN-STYLE.md Color System (OKLCH) ────────────── */
-
 :root {
-  /* Dark mode (default) */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --primary: oklch(0.922 0 0);
-  --secondary: oklch(0.269 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --ring: oklch(0.556 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --accent: oklch(0.65 0.12 250);
-  --accent-foreground: oklch(0.95 0.02 250);
-
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --primary: oklch(0.205 0 0);
-    --secondary: oklch(0.97 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --border: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --accent: oklch(0.55 0.12 250);
-    --accent-foreground: oklch(0.98 0.01 250);
-
-    color-scheme: light;
-  }
+  --primary: #0a0a0a;
+  --primary-active: #1f1f1f;
+  --primary-disabled: #e5e5e5;
+  --ink: #0a0a0a;
+  --body: #3a3a3a;
+  --body-strong: #1a1a1a;
+  --muted: #6a6a6a;
+  --muted-soft: #9a9a9a;
+  --hairline: #e5e5e5;
+  --canvas: #fffaf0;
+  --surface-soft: #faf5e8;
+  --surface-card: #f5f0e0;
+  --surface-strong: #ebe6d6;
+  --brand-pink: #ff4d8b;
+  --brand-teal: #1a3a3a;
+  --brand-lavender: #b8a4ed;
+  --brand-peach: #ffb084;
+  --brand-ochre: #e8b94a;
+  --brand-mint: #a4d4c5;
+  --brand-coral: #ff6b5a;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
   --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
+  --color-primary-active: var(--primary-active);
+  --color-primary-disabled: var(--primary-disabled);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-body-strong: var(--body-strong);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
-  --color-destructive: var(--destructive);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-jetbrains);
-  --font-mono: var(--font-jetbrains);
+  --color-muted-soft: var(--muted-soft);
+  --color-hairline: var(--hairline);
+  --color-canvas: var(--canvas);
+  --color-surface-soft: var(--surface-soft);
+  --color-surface-card: var(--surface-card);
+  --color-surface-strong: var(--surface-strong);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-brand-peach: var(--brand-peach);
+  --color-brand-ochre: var(--brand-ochre);
+  --color-brand-mint: var(--brand-mint);
+  --color-brand-coral: var(--brand-coral);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
 }
 
-/* ── Base ─────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 16% 12%,
+      rgba(255, 176, 132, 0.28),
+      transparent 26rem
+    ),
+    radial-gradient(
+      circle at 86% 8%,
+      rgba(184, 164, 237, 0.22),
+      transparent 24rem
+    ), var(--canvas);
+  color: var(--ink);
+  font-family:
+    var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ── Noise Texture ────────────────────────────────────── */
-
-.noise-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.75;
+a {
+  color: inherit;
 }
 
-.noise-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  filter: url(#noise-filter);
+button,
+input {
+  font: inherit;
 }
 
-@media (prefers-color-scheme: light) {
-  .noise-overlay {
-    opacity: 0.6;
-  }
+.font-display {
+  font-family:
+    var(--font-display), var(--font-inter), -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 }
 
-/* ── Utilities ────────────────────────────────────────── */
+.shadow-clay {
+  box-shadow:
+    inset -18px -18px 30px rgba(10, 10, 10, 0.12),
+    inset 14px 14px 26px rgba(255, 255, 255, 0.42),
+    0 24px 46px rgba(26, 26, 26, 0.12);
+}
 
-.border-border {
-  border-color: var(--border);
+.shadow-soft {
+  box-shadow: 0 22px 60px rgba(26, 26, 26, 0.1);
 }

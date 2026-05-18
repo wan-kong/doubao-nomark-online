@@ -20,7 +20,7 @@ const WECHAT_UA =
 
 export async function parseDoubaoImage(url: string): Promise<ImageResult[]> {
   if (!url.includes("/thread/")) {
-    throw new Error("链接格式不正确，请使用包含 /thread/ 的豆包对话链接");
+    throw new Error("链接有误，请使用包含 /thread/ 的豆包对话链接");
   }
 
   const resp = await fetch(url, {
@@ -31,7 +31,7 @@ export async function parseDoubaoImage(url: string): Promise<ImageResult[]> {
   });
 
   if (!resp.ok) {
-    throw new Error(`网络请求失败: HTTP ${resp.status}`);
+    throw new Error(`网络请求失败（HTTP ${resp.status}）`);
   }
 
   const html = await resp.text();
@@ -40,7 +40,7 @@ export async function parseDoubaoImage(url: string): Promise<ImageResult[]> {
     /data-script-src="modern-run-router-data-fn" data-fn-args="([\s\S]*?)" nonce="/;
   const m = html.match(pattern);
   if (!m) {
-    throw new Error("无法解析页面数据，请确认链接是否有效");
+    throw new Error("页面数据解析失败，请检查链接是否有效");
   }
 
   const jsonStr = m[1].replace(/&quot;/g, '"');
@@ -72,8 +72,8 @@ export async function parseDoubaoImage(url: string): Promise<ImageResult[]> {
         }
       }
     }
-  } catch (e) {
-    throw new Error(`页面结构发生变化，无法解析: ${e}`);
+  } catch (_e) {
+    throw new Error("页面结构已变更，解析失败");
   }
 
   return images;
@@ -81,12 +81,12 @@ export async function parseDoubaoImage(url: string): Promise<ImageResult[]> {
 
 export async function parseQianwenImage(url: string): Promise<ImageResult[]> {
   if (!url.includes("qianwen.com/share/chat/")) {
-    throw new Error("链接格式不正确，请使用包含 /share/chat/ 的千问对话链接");
+    throw new Error("链接有误，请使用包含 /share/chat/ 的千问对话链接");
   }
 
   const shareId = url.split("?")[0].split("chat/").pop();
   if (!shareId) {
-    throw new Error("无法从链接中提取分享 ID");
+    throw new Error("无法提取分享 ID，请检查链接是否完整");
   }
 
   const resp = await fetch("https://chat2-api.qianwen.com/api/v1/share/info", {
@@ -100,16 +100,16 @@ export async function parseQianwenImage(url: string): Promise<ImageResult[]> {
   });
 
   if (!resp.ok) {
-    throw new Error(`网络请求失败: HTTP ${resp.status}`);
+    throw new Error(`网络请求失败（HTTP ${resp.status}）`);
   }
 
   const result = await resp.json();
 
   if (!result.data) {
-    throw new Error("API 返回数据格式异常，链接可能已失效");
+    throw new Error("数据格式异常，链接可能已失效");
   }
   if (!result.data.session) {
-    throw new Error("无法获取会话数据");
+    throw new Error("无法获取会话数据，请稍后重试");
   }
 
   const images: ImageResult[] = [];
@@ -140,8 +140,8 @@ export async function parseQianwenImage(url: string): Promise<ImageResult[]> {
         }
       }
     }
-  } catch (e) {
-    throw new Error(`千问页面结构发生变化，无法解析: ${e}`);
+  } catch (_e) {
+    throw new Error("千问页面结构已变更，解析失败");
   }
 
   return images;
@@ -153,10 +153,10 @@ export async function parseDoubaoVideo(url: string): Promise<VideoResult> {
   const videoId = parsed.searchParams.get("video_id");
 
   if (!shareId) {
-    throw new Error("链接中缺少 share_id 参数");
+    throw new Error("链接缺少必要参数，请确认链接完整性");
   }
   if (!videoId) {
-    throw new Error("链接中缺少 video_id 参数");
+    throw new Error("链接缺少必要参数，请确认链接完整性");
   }
 
   const apiUrl = new URL(
@@ -183,16 +183,16 @@ export async function parseDoubaoVideo(url: string): Promise<VideoResult> {
   });
 
   if (!resp.ok) {
-    throw new Error(`网络请求失败: HTTP ${resp.status}`);
+    throw new Error(`网络请求失败（HTTP ${resp.status}）`);
   }
 
   const result = await resp.json();
 
   if (!result.data) {
-    throw new Error("API 返回数据格式异常，链接可能已失效");
+    throw new Error("数据格式异常，链接可能已失效");
   }
   if (!result.data.play_info) {
-    throw new Error("无法获取视频播放信息");
+    throw new Error("无法获取视频播放信息，请稍后重试");
   }
 
   const play = result.data.play_info;
