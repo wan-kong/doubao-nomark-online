@@ -2,8 +2,9 @@
 
 import { RiArrowRightUpLine, RiLink } from "@remixicon/react";
 import { useState } from "react";
+import { parseMedia } from "@/app/actions";
 import type { ImageResult, VideoResult } from "@/lib/parsers";
-import { detectPlatform, getApiEndpoint, PLATFORMS } from "@/lib/platforms";
+import { detectPlatform, PLATFORMS } from "@/lib/platforms";
 
 export function HomePage() {
   const [url, setUrl] = useState("");
@@ -26,17 +27,11 @@ export function HomePage() {
 
     setLoading(true);
     try {
-      const resp = await fetch(getApiEndpoint(platform), {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ url }),
-      });
-
-      const result = await resp.json();
+      const result = await parseMedia(url);
 
       if (!result.success) {
         setError(result.error);
-      } else if (platform.contentType === "image") {
+      } else if (result.contentType === "image") {
         setImages(result.data);
       } else {
         setVideo(result.data);
@@ -48,7 +43,7 @@ export function HomePage() {
     }
   }
 
-  const placeholder = "粘贴豆包 / 千问分享链接..."
+  const placeholder = "粘贴豆包 / 千问分享链接...";
 
   return (
     <div className="flex flex-col flex-1 bg-background">
@@ -170,6 +165,7 @@ export function HomePage() {
                     <a
                       href={img.url}
                       target="_blank"
+                      download
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-(family-name:--font-data) text-[10px] uppercase tracking-[0.1em] text-accent hover:text-accent-foreground transition-colors no-underline"
                     >

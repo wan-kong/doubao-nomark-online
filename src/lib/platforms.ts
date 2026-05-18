@@ -47,9 +47,3 @@ export function detectPlatform(url: string): Platform | null {
   }
   return null;
 }
-
-export function getApiEndpoint(platform: Platform): string {
-  return platform.contentType === "image"
-    ? "/api/parse-image"
-    : "/api/parse-video";
-}

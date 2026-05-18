@@ -40,9 +40,7 @@ docker compose up -d --build
 ```text
 src/
 ├── app/
-│   ├── api/
-│   │   ├── parse-image/route.ts   # 图片解析 API
-│   │   └── parse-video/route.ts   # 视频解析 API
+│   ├── actions.ts                 # Server Actions
 │   ├── layout.tsx
 │   └── page.tsx
 ├── components/
