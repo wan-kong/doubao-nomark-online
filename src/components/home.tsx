@@ -10,7 +10,6 @@ import {
   RiFileCopyLine,
   RiFileImageLine,
   RiLink,
-  RiMovie2Line,
   RiSparkling2Line,
   RiZoomInLine,
 } from "@remixicon/react";
@@ -38,7 +37,7 @@ export function HomePage() {
     setVideo(null);
 
     if (!platform) {
-      setError("无法识别此链接，请粘贴豆包或千问的对话/视频分享链接");
+      setError("无法识别此链接，请粘贴豆包或千问的对话分享链接");
       return;
     }
 
@@ -84,7 +83,7 @@ export function HomePage() {
               — 无水印素材提取
             </span>
             <h2 className="mt-2 font-display text-2xl font-medium leading-tight text-ink sm:text-4xl">
-              我们本该日日相逢 😭
+              我们本该日日相逢 👋
             </h2>
             <div className="mt-7 rounded-2xl bg-surface-soft p-2 sm:mt-8 sm:rounded-3xl sm:p-3">
               <form
@@ -152,11 +151,7 @@ export function HomePage() {
         </section>
 
         {hasResult && (
-          <ResultSection
-            images={images}
-            video={video}
-            platformName={platform?.name}
-          />
+          <ResultSection images={images} platformName={platform?.name} />
         )}
         <DocSection />
       </main>
@@ -216,11 +211,9 @@ function ClayHeroArtifact({
 
 function ResultSection({
   images,
-  video,
   platformName,
 }: {
   images: ImageResult[] | null;
-  video: VideoResult | null;
   platformName?: string;
 }) {
   const [previewImage, setPreviewImage] = useState<
@@ -239,7 +232,7 @@ function ResultSection({
           </div>
           <span className="w-fit rounded-full bg-surface-card px-4 py-2 text-sm font-medium text-body-strong">
             {platformName ?? "已识别平台"} ·{" "}
-            {images ? `${images.length} 张图片` : "视频"}
+            {images && `${images.length} 张图片`}
           </span>
         </div>
 
@@ -285,53 +278,6 @@ function ResultSection({
               </article>
             ))}
           </div>
-        )}
-
-        {video && (
-          <article className="overflow-hidden rounded-3xl border border-hairline bg-canvas">
-            <div className="grid lg:grid-cols-[minmax(0,7fr)_minmax(320px,5fr)]">
-              <video
-                src={video.url}
-                controls
-                poster={video.poster_url}
-                className="h-full min-h-55 w-full bg-ink object-contain sm:min-h-80"
-                preload="metadata"
-              >
-                <track kind="captions" />
-              </video>
-              <div className="flex flex-col justify-between gap-7 p-5 sm:gap-8 sm:p-8">
-                <div>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-brand-peach px-3 py-1.5 text-sm font-semibold text-ink">
-                    <RiMovie2Line size={17} />
-                    视频资源
-                  </span>
-                  <h3 className="mt-5 text-xl font-semibold text-ink sm:text-2xl">
-                    无水印直链已就绪
-                  </h3>
-                  <div className="mt-6 overflow-hidden rounded-2xl border border-hairline">
-                    <StatRow
-                      label="分辨率"
-                      value={`${video.width} × ${video.height}`}
-                    />
-                    <StatRow label="清晰度" value={video.definition} last />
-                  </div>
-                </div>
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <ResourceActions
-                    href={video.url}
-                    downloadLabel="下载视频"
-                    prominent
-                  />
-                  {video.poster_url && (
-                    <ResourceActions
-                      href={video.poster_url}
-                      downloadLabel="下载封面"
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-          </article>
         )}
       </div>
       {previewImage && (
@@ -487,7 +433,7 @@ function Footer() {
   );
 }
 
-function StatRow({
+function _StatRow({
   label,
   value,
   last = false,

@@ -29,15 +29,6 @@ export const PLATFORMS: Platform[] = [
     exampleUrl: "https://www.qianwen.com/share/chat/...",
     contentLabel: "图片",
   },
-  {
-    id: "doubao-video",
-    name: "豆包",
-    domain: "doubao.com",
-    contentType: "video",
-    detect: (url: string) => url.includes("/video-sharing"),
-    exampleUrl: "https://www.doubao.com/video-sharing?...",
-    contentLabel: "视频",
-  },
 ];
 
 export function detectPlatform(url: string): Platform | null {

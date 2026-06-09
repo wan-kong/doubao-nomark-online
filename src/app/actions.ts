@@ -1,11 +1,7 @@
 "use server";
 
 import type { ImageResult, VideoResult } from "@/lib/parsers";
-import {
-  parseDoubaoImage,
-  parseDoubaoVideo,
-  parseQianwenImage,
-} from "@/lib/parsers";
+import { parseDoubaoImage, parseQianwenImage } from "@/lib/parsers";
 import { withRetry } from "@/lib/retry";
 
 type ParseSuccess =
@@ -34,8 +30,9 @@ export async function parseMedia(url: string): Promise<ParseMediaResult> {
     }
 
     if (url.includes("/video-sharing")) {
-      const video = await withRetry(() => parseDoubaoVideo(url), "解析视频");
-      return { success: true, contentType: "video", data: video };
+      return { success: false, error: "暂不支持解析视频" };
+      // const video = await withRetry(() => parseDoubaoVideo(url), "解析视频");
+      // return { success: true, contentType: "video", data: video };
     }
 
     const isQianwen = url.includes("qianwen.com");
