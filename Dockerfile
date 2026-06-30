@@ -1,24 +1,17 @@
-# Stage 1: Install dependencies
-FROM node:20-alpine AS deps
-RUN apk add --no-cache libc6-compat
+# Stage 1: Build
+FROM oven/bun:1-alpine AS builder
 WORKDIR /app
 
-COPY package.json package-lock.json* ./
-RUN npm ci --only=production --ignore-scripts \
-  && npm ci --only=production --ignore-scripts --workspace=root || true
+# Install dependencies with the committed bun lockfile
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
 
-# Stage 2: Build
-FROM node:20-alpine AS builder
-RUN apk add --no-cache libc6-compat
-WORKDIR /app
-
-COPY package.json package-lock.json* ./
-RUN npm ci
-
+# Build the Next.js standalone output
 COPY . .
-RUN npm run build
+ENV NEXT_TELEMETRY_DISABLED=1
+RUN bun run build
 
-# Stage 3: Production runtime
+# Stage 2: Production runtime
 FROM node:20-alpine AS runner
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
